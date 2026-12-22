@@ -2,7 +2,7 @@
   "property_id": "nicolalee-dwr0004f8",
   "agency_name": "Nicola Lee",
   "channel": "sales",
-  "status": "Sold STC",
+  "status": "Sold",
   "display_address": "Breton House, Barbican, London",
   "road_name": "Breton House",
   "postcode": "EC2Y 8DQ",
@@ -44,5 +44,5 @@
   "contact_telephone": "020 3488 4330",
   "source_url": "https://www.nicolalee.co.uk/property/dwr0004f8/ec2y/london/breton-house/apartment/studio",
   "tenure": "Leasehold",
-  "fetched_at": "2026-10-12T10:31:09.632Z"
+  "fetched_at": "2026-12-22T15:03:21.737Z"
 }

@@ -14,21 +14,23 @@
   "bathrooms": "2",
   "reception_rooms": "1",
   "photos": [
-    "https://cdn.webdadi.net/Media/image/xl/e3af192a-e659-4ff0-8c2c-da931ba9ec93.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/0c6bdd9b-762c-471c-8d80-3c5cc8520a54.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/97f55cd1-db68-4370-a214-e4541ca4fbb2.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/a3d0b386-29e8-4cc9-b74f-ed0c3b776779.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/46ac4e06-334f-43c6-8359-c3dca8d5a012.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/17b29076-6e72-4add-96e1-ac0accc788b5.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/be1ac6f8-ac57-4f16-ae46-ad3a12aa834c.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/4f1067e7-e0bf-480e-87bc-d04851dd8050.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/ca500dac-198c-4311-b30e-36d02148ac12.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/d300d638-b68b-485c-8f44-c54188023902.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/8dfce709-bada-4799-a5f1-fcd217f7c487.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/27e646a0-fb33-4736-83a6-81b63ae0bf6e.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/0887fbe2-67c7-42f3-9522-9c8b99e941e7.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/adbe0f6d-d014-4bb5-b125-144077139f10.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/a4fff64e-588c-43ab-baa1-6dfc70a2e635.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/8e1a130d-f36c-4577-8307-c997d865395b.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/8664e433-2e29-4e00-a367-b14dfdf627a8.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/27041e00-57d8-426a-945e-df7f1d4d07e1.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/b10693d0-0a01-4280-99da-2320404ea34d.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/89cde565-bb2e-4283-a4b3-4922a22a3e29.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/c865dba9-5437-4360-8ea3-55e851f381db.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/19e44c19-9512-4d5e-af01-b1473d5f7b35.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/30a90474-fdb1-42d3-a731-20480670bfae.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/2320dc1f-c489-4b6c-b96b-9d7d09595dc1.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/a781db0b-4f48-43d5-912c-08f938d13b81.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/77e555e7-4923-4b6c-a7b4-e793044e8bc2.jpg",
     "https://cdn.webdadi.net/Media/image/xl/517e7a5d-3a77-47d7-a0ae-c017e07c1463.jpg",
-    "https://cdn.webdadi.net/Media/image/xl/60ff5f26-2298-45ac-997f-6f76aa6d0d23.jpg"
+    "https://cdn.webdadi.net/Media/image/xl/8868e9a3-254b-438b-8a91-54316be20996.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/1de45dfa-aacd-487b-97e3-49e4eebb9cef.jpg",
+    "https://cdn.webdadi.net/Media/image/xl/ca500dac-198c-4311-b30e-36d02148ac12.jpg"
   ],
   "floorplans": [
     "https://cdn.webdadi.net/Media/image/xl/86664305-6ec7-4ff8-9af4-241159e60898.gif"
@@ -50,5 +52,5 @@
   "contact_telephone": "020 3488 4330",
   "source_url": "https://www.nicolalee.co.uk/property/dwr00054a/ec2y/london/frobisher-crescent/apartment/2-bedrooms",
   "tenure": "Leasehold",
-  "fetched_at": "2026-10-12T10:30:46.804Z"
+  "fetched_at": "2026-12-22T15:03:07.029Z"
 }

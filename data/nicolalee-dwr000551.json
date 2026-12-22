@@ -10,7 +10,7 @@
   "lng": -0.0937221,
   "price": "£500,000",
   "price_value": "500000",
-  "bedrooms": "2",
+  "bedrooms": "0",
   "bathrooms": "1",
   "reception_rooms": "1",
   "photos": [
@@ -43,5 +43,5 @@
   "contact_telephone": "020 3488 4330",
   "source_url": "https://www.nicolalee.co.uk/property/dwr000551/ec2y/london/frobisher-crescent/apartment/studio",
   "tenure": "Leasehold",
-  "fetched_at": "2026-10-12T10:31:07.981Z"
+  "fetched_at": "2026-12-22T15:03:20.113Z"
 }

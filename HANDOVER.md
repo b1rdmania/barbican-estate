@@ -24,6 +24,7 @@ Repo: https://github.com/b1rdmania/barbican-estate (public).
 | `reconcile.mjs` | After each agency fetch: updates `data/seen.json` and counts listings that were not seen |
 | `fetchers/*.mjs` | Nicola Lee, Thomas Michael, Base fetchers. Each writes `data/<agency>-<id>.json` in the Frank Harris field shape |
 | `fetch.mjs` | Frank Harris fetcher (Homeflow: `Ctesius.addConfig` JSON in each listing page; feeds at `/properties/{lettings,sales}[/page-N].ljson`) |
+| `images.mjs` | Copies every listing photo to `media/` (not in git) as WebP. `data/media.json` maps original URL to copy, or null when the agent's file is gone |
 | `build.mjs` | Loads `data/<id>.json`, works out the block, calls `archive.mjs` |
 | `archive.mjs` | Renders every page: listing cards + map, flat pages, history overview, 21 block pages, credits |
 | `archive.css` | The Variant "archive" layout, copied verbatim. Theme overrides (white, Helvetica) live in `archive.mjs` |
@@ -56,6 +57,9 @@ Repo: https://github.com/b1rdmania/barbican-estate (public).
 
 - `./flat barbican` runs `reconcile.mjs` after each agency fetch. It keeps `data/seen.json` (first_seen, last_seen, missed per listing file). Fetchers rewrite listing files from scratch, so this history lives apart from them.
 - A listing missing from two complete fetches in a row shows as "No longer listed" and leaves the available view. A run that sees 0 listings for an agency that had live stock counts as a failed crawl and changes nothing.
+- `data/replaced.json` maps an old listing id to its new one. The Worker redirects the old page. Frank Harris gave every flat a new id in late 2026; the photo hash in the URL stayed the same, so that is how the 54 pairs were matched.
+- A flat that is no longer listed has no ORIGINAL LISTING button, because the agent's page has gone too.
+- `media/` lives only on this Mac and in the deployed site. Deploying without it makes the pages use the agents' own photo URLs again.
 - Live statuses are an allowlist in `build.mjs` (`LIVE`): To let, For sale, Available.
 
 ## Build safety
@@ -71,7 +75,7 @@ Tracked as GitHub issues: https://github.com/b1rdmania/barbican-estate/issues (r
 
 ## Known gaps
 
-- Thomas Michael and Base give only "EC2Y" as the postcode. Thomas Michael floorplans are PDFs, so they are not shown.
+- Thomas Michael and Base give only "EC2Y" as the postcode. Thomas Michael floorplans show since their new site (Dec 2026).
 - Weak lead photos on some blocks (Ben Jonson's is a bus stop). Six Commons photos don't name the block in the file title, so check by eye.
 - The Postern has no service-charge PDF at the usual URL; Wallside's PDF didn't parse.
 - One sold listing has no block (address is just "Barbican").

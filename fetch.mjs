@@ -6,6 +6,10 @@
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
+// Their site rate-limits (HTTP 429), so requests are spaced out and a 429 ends the run
+// with an error. ./flat then stops before reconcile, so nothing is retired by mistake.
+const pause = () => new Promise((r) => setTimeout(r, 2000 + Math.random() * 1000));
+
 const args = process.argv.slice(2);
 const crawl = args.includes('barbican');
 const ids = args.map((a) => a.match(/(\d{6,})/)?.[1]).filter(Boolean).map((id) => [id, null]);
@@ -35,7 +39,10 @@ if (crawl) {
     const found = await page.evaluate(async (channel) => {
       const all = [];
       for (let n = 1; n < 50; n++) {
-        const j = await (await fetch(n === 1 ? `/properties/${channel}.ljson` : `/properties/${channel}/page-${n}.ljson`)).json();
+        await new Promise((r) => setTimeout(r, 2500));
+        const res = await fetch(n === 1 ? `/properties/${channel}.ljson` : `/properties/${channel}/page-${n}.ljson`);
+        if (!res.ok) throw new Error(`${channel} feed: HTTP ${res.status}`);
+        const j = await res.json();
         all.push(...j.properties);
         if (!j.pagination.has_next_page) break;
       }
@@ -48,6 +55,7 @@ if (crawl) {
 }
 
 for (const [id, hint] of ids) {
+  await pause();
   const listing = await page.evaluate(async ([id, hint]) => {
     // Homeflow embeds listing data as Ctesius.addConfig('<name>', {...}).
     // Walk braces to find the end of the object.
@@ -67,6 +75,7 @@ for (const [id, hint] of ids) {
     };
     for (const channel of hint ? [hint] : ['lettings', 'sales']) {
       const res = await fetch(`/properties/${id}/${channel}`, { redirect: 'manual' });
+      if (res.status === 429 || res.status === 403) throw new Error(`rate limited (HTTP ${res.status})`);
       if (res.status !== 200) continue;
       const html = await res.text();
       const p = config(html, 'properties')?.properties?.[0];

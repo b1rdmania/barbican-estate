@@ -1,11 +1,10 @@
 // Fetch Thomas Michael (thomasmichael.co.uk) Barbican Estate listings, lettings and sales,
 // into data/thomasmichael-<theirId>.json (one file per listing).
 // Usage: node fetchers/thomasmichael.mjs
-// How: the site runs on EstateWeb (server-rendered). /Search?perPage=60 lists every
-// listing, /Map-Property-Search-Results gives lat/lng as JSON, and the filter
-// ?bedrooms=N (minimum) gives exact bedroom counts. Each detail page is parsed for the rest.
-// Plain fetch, sequential, ~40 requests. No browser needed.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// How: the site moved to Alto/EaPow in late 2026 (server-rendered). /properties-for-sale and
+// /properties-to-let list everything, twelve a page. Each detail page is parsed for the rest.
+// Plain fetch, sequential, ~30 requests. No browser needed.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = 'https://www.thomasmichael.co.uk';
 const PHONE = '020 7060 0450';
@@ -31,55 +30,62 @@ const decode = (s) => s
 const text = (s) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const money = (n) => '£' + Math.round(n).toLocaleString('en-GB');
 
-// 1. Every listing id, with its public path.
-const searchHtml = await get('/Search?perPage=60');
-const listings = [...new Map([...searchHtml.matchAll(/href="(\/property\/residential\/for-(rent|sale)\/[^"]*?\/(TML?\d+))"/g)]
-  .map((m) => [m[3], { id: m[3], path: m[1], channel: m[2] === 'rent' ? 'lettings' : 'sales' }])).values()];
-console.log(`${listings.length} listings on the site`);
-
-// 2. Coordinates.
-const coords = {};
-for (const it of JSON.parse(await get('/Map-Property-Search-Results?perPage=60')).items) coords[it.id] = [it.lat, it.lng];
-
-// 3. Exact bedrooms: a listing's bedrooms = highest N whose "min beds N" search still returns it.
-const beds = {};
-for (let n = 0; n <= 6; n++) {
-  const ids = JSON.parse(await get(`/Map-Property-Search-Results?perPage=60&bedrooms=${n}`)).items.map((i) => i.id);
-  for (const id of ids) beds[id] = n;
+// 1. Every listing, with its public path. The lists page in twelves (?start=12).
+const listings = new Map();
+for (const [channel, path] of [['sales', '/properties-for-sale'], ['lettings', '/properties-to-let']]) {
+  for (let start = 0; start < 600; start += 12) {
+    const page = await get(start ? `${path}?start=${start}` : path);
+    const before = listings.size;
+    for (const m of page.matchAll(new RegExp(`href="(${path}/property/(\\d+)-[^"]*)"`, 'g'))) listings.set(m[2], { id: m[2], path: m[1], channel });
+    if (listings.size === before || !page.includes(`start=${start + 12}`)) break;
+  }
 }
+console.log(`${listings.size} listings on the site`);
+if (!listings.size) throw new Error('no listings found: has the site changed?');
 
-// 4. Detail pages.
+// 2. Detail pages.
 mkdirSync('data', { recursive: true });
 const counts = { lettings: 0, sales: 0 };
-for (const l of listings) {
+for (const l of listings.values()) {
   const html = await get(l.path);
-  const h2 = text(html.match(/<h2>([^<]*)<\/h2>/)?.[1] ?? '');
-  const desc = html.match(/<em>Description<\/em><br \/>([\s\S]*?)<\/div>\s*<\/div>/)?.[1] ?? '';
+  const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  const h2 = text(h1.split('<small')[0]);
+  const desc = html.match(/eapow-desc-wrapper">([\s\S]*?)<\/div>/)?.[1].replace(/<hr\s*\/?>/g, '') ?? '';
   const descText = text(desc);
   const lead = descText.slice(0, 400);
-  const block = BLOCKS.find((b) => new RegExp(`\\b${b}\\b`, 'i').test(lead)) || BLOCKS.find((b) => new RegExp(`\\b${b}\\b`, 'i').test(descText));
+  // Photo names carry the agent's own reference (TM228-1.jpg). Use it, so a flat keeps its page address.
+  const slides = [...html.matchAll(/imageTitle">([^<]*)<\/div>\s*<img src="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  const ref = slides.map(([t]) => t.match(/^(TML?\d+)-/i)?.[1]).find(Boolean) || l.id;
+  const file = `thomasmichael-${ref.toLowerCase()}`;
+  const old = existsSync(`data/${file}.json`) ? JSON.parse(readFileSync(`data/${file}.json`, 'utf8')) : null;
+  // The new site shortens descriptions, so a block we already knew beats one mentioned in passing.
+  const named = (t) => BLOCKS.find((b) => new RegExp(`\\b${b}\\b`, 'i').test(t));
+  const block = BLOCKS.find((b) => b === old?.road_name) || named(lead) || named(descText);
   const pcFull = (h2 + ' ' + descText).match(/\bEC2Y\s?(\d[A-Z]{2})\b/i);
   const postcode = pcFull ? `EC2Y ${pcFull[1].toUpperCase()}` : (/EC2Y/i.test(h2) ? 'EC2Y' : (h2.match(/\b[A-Z]{1,2}\d[A-Z\d]?\b/)?.[0] ?? ''));
   const barbican = /^EC2Y 8/.test(postcode) || /barbican/i.test(h2 + ' ' + l.path) || (block && BLOCKS.includes(block) && lead.toLowerCase().includes(block.toLowerCase()));
   if (!barbican) { console.log(`skip ${l.id}: ${h2}`); continue; }
 
+  const area = postcode || old?.postcode || 'EC2Y';
+
   // Status and price.
-  const status = text(html.match(/<div class="status">([\s\S]*?)<\/div>/)?.[1] ?? '') || 'Available';
-  const h3 = text(html.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] ?? '').replace(/Fees Info[\s\S]*$/, '');
+  const status = (text(html.match(/eapow-bannertopright"><img[^>]*alt="([^"]*)"/)?.[1] ?? '') || 'Available').replace(/^Agreement Signed$/i, 'Let Agreed');
+  const h3 = text(h1.match(/<small[^>]*>([\s\S]*?)<\/small>/)?.[1] ?? '');
   let price = '', priceValue = '', tenure = '';
   const amount = parseFloat((h3.match(/£\s?([\d,]+(?:\.\d+)?)/)?.[1] ?? '').replace(/,/g, ''));
   if (l.channel === 'lettings' && amount) {
     if (/pw/i.test(h3)) { const pcm = amount * 52 / 12; price = `£${amount}pw (${money(pcm)}pcm)`; priceValue = String(Math.round(pcm)); }
     else { price = `${money(amount)}pcm`; priceValue = String(Math.round(amount)); }
   } else if (amount) { price = money(amount); priceValue = String(Math.round(amount)); }
-  tenure = h3.match(/\b(Leasehold|Freehold|Share of Freehold)\b/i)?.[1] ?? '';
+  tenure = descText.match(/\b(Leasehold|Share of Freehold|Freehold)\b/i)?.[1] ?? old?.tenure ?? '';
 
-  // Photos: largest size the gallery links to, de-duplicated by image number.
-  const photoSet = new Map();
-  for (const m of html.matchAll(/href="(https:\/\/cdn103\.estateweb\.com\/PhotoServ\/Default\.aspx\?[^"]*?i=(\d+)\.jpg[^"]*?)" rel="propertyphotos"/g)) {
-    if (!photoSet.has(m[2])) photoSet.set(m[2], decode(m[1]));
-  }
-  const photos = [...photoSet.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+  // Photos in the agent's order (the page sorts them 1, 10, 11, 2).
+  const num = (t) => +(t.match(/-(\d+)\.\w+$/)?.[1] ?? 999);
+  const url = (u) => decode(u).replace(/\[/g, '%5B').replace(/\]/g, '%5D');
+  const photos = [...new Set(slides.sort((a, b) => num(a[0]) - num(b[0])).map(([, u]) => url(u)))];
+  const floorplans = [...new Set([...html.matchAll(/src="(https:[^"]*\/Floorplan\/[^"]+\.(?:jpe?g|png|gif|webp))"/gi)].map((m) => url(m[1])))];
+  const icon = (n) => html.match(new RegExp(`fa-${n}"[^>]*></i>\\s*<span class="IconNum">(\\d+)`))?.[1] ?? '';
+  const map = html.match(/lat: "([\d.-]+)",\s*lon: "([\d.-]+)"/);
 
   // Description as simple HTML.
   const clean = decode(desc).replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
@@ -89,24 +95,23 @@ for (const l of listings) {
 
   const building = block ?? '';
   const display_address = [building, 'Barbican', 'London'].filter(Boolean).join(', ');
-  const features = [];
+  const features = [...(html.match(/<ul id="starItem">([\s\S]*?)<\/ul>/)?.[1] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
   const furn = descText.match(/\b(Unfurnished|Furnished|Part[- ]furnished)\b/i)?.[1];
   if (furn) features.push(furn[0].toUpperCase() + furn.slice(1).toLowerCase());
   const tax = descText.match(/Council tax[^.]*?Band ([A-H])/i)?.[1];
   if (tax) features.push(`Council tax band ${tax}`);
   const sqft = descText.match(/\(?(\d[\d,]*)\s*sq\.?\s*ft/i)?.[1];
   if (sqft) features.push(`${sqft} sq ft`);
-  const typ = descText.match(/\(Type (\d+[A-Z]?)\)/)?.[1];
+  const typ = descText.match(/\bType ([A-Z]?\d+[A-Z]?)\b/)?.[1] ?? old?.features?.map((x) => x.match(/^Barbican flat type (.+)/)?.[1]).find(Boolean);
   if (typ) features.push(`Barbican flat type ${typ}`);
 
-  const file = `thomasmichael-${l.id.toLowerCase()}`;
   const out = {
     property_id: file, agency_name: 'Thomas Michael', channel: l.channel, status,
-    display_address, road_name: building || 'Barbican', postcode,
-    lat: coords[l.id]?.[0] ?? null, lng: coords[l.id]?.[1] ?? null,
+    display_address, road_name: building || 'Barbican', postcode: area,
+    lat: map ? +map[1] : old?.lat ?? null, lng: map ? +map[2] : old?.lng ?? null,
     price, price_value: priceValue,
-    bedrooms: beds[l.id] != null ? String(beds[l.id]) : '', bathrooms: '', reception_rooms: '',
-    photos, floorplans: [], epcs: [], features, description_html: clean,
+    bedrooms: icon('bed') || old?.bedrooms || (/\bstudio\b/i.test(lead) ? '0' : ''), bathrooms: icon('bath'), reception_rooms: icon('couch'),
+    photos, floorplans, epcs: [], features, description_html: clean,
     contact_telephone: PHONE, source_url: BASE + l.path, tenure, fetched_at: new Date().toISOString(),
   };
   writeFileSync(`data/${file}.json`, JSON.stringify(out, null, 2));

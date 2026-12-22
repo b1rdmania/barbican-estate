@@ -14,5 +14,6 @@ if [ "$1" = barbican ]; then
     else echo "warning: $f failed, keeping its old data"; fi
   done
 fi
+node images.mjs   # keep our own copy of every photo
 node build.mjs
 GODEBUG=netdns=go npx wrangler deploy   # Cloudflare Worker barbican-estate -> https://barbican.estate/
