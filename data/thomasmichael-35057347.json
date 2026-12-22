@@ -1,0 +1,53 @@
+{
+  "property_id": "thomasmichael-35057347",
+  "agency_name": "Thomas Michael",
+  "channel": "sales",
+  "status": "Available",
+  "display_address": "Andrewes House, Barbican, London",
+  "road_name": "Andrewes House",
+  "postcode": "EC2Y",
+  "lat": 51.519542,
+  "lng": -0.093723,
+  "price": "£870,000",
+  "price_value": "870000",
+  "bedrooms": "2",
+  "bathrooms": "1",
+  "reception_rooms": "1",
+  "photos": [
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/kMuR-HvVC0yAOEdsQKdMUQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/FavQtPn4KEe3dOJ5KmJ1IA.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/lGKCU-GRsUeKl_Z7-hR5CQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/HLb_pvy5KEC6aqSsy-rhcw.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/VOONDLgMikGBENi0ioYRsQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/cqR374-KYEqrXF-lFFyoMQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/FKblMIw5I0ergo_s4NNfmA.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/Ylw44gESekyIJWsxS2LQxw.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/FOxGoLws7UiXjWglX5HyVA.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/cmbEr04CCU2ZvI2sT9Rx2g.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/sGAYUddE90qJaaxhlVWMKQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/DRP9z9fj4UCBypnOxostbw.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/5w4tuz1jEkqe7SQORDc_yQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/sdjyjqGuJEqGvPqFmCfc3A.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/kcU2KA17XkqsIMk_LU7GVg.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/ZZ1YXVqtiUCYYiTw3iQ8wQ.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/7M32oS2tsky_57fBF67mfw.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/JtkD8u6z0U2pOHm8e0eayw.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/jogKgsdGdEm-BMsBVnSD0w.jpg",
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Photo/%5B3%5D/GLWqRbz_LES4BdFCK_JzAQ.jpg"
+  ],
+  "floorplans": [
+    "https://alto5-alto-media.s3.amazonaws.com/RA06deCSYS4GeTlcZCJyJzwYDPE/vVfuEp6lq13UsNKdKiLFgyGABUI/Floorplan/%5B3%5D/0NgbjdEuUEyEioDPSzSBCg.jpg"
+  ],
+  "epcs": [],
+  "features": [
+    "Porter",
+    "Balcony",
+    "2 Double Bedrooms",
+    "Barbican flat type 21"
+  ],
+  "description_html": "<p> This two bedroom flat (Type 21) is on the 5th floor of Andrewes House with original Brooke Marine kitchen and bathroom. It overlooks the Barbican lake and is close to Moorgate station and the Arts Centre. This property is chain free.</p>",
+  "contact_telephone": "020 7060 0450",
+  "source_url": "https://www.thomasmichael.co.uk/properties-for-sale/property/35057347-barbican-london",
+  "tenure": "",
+  "fetched_at": "2026-12-22T15:06:23.686Z"
+}

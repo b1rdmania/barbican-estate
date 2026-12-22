@@ -1,6 +1,6 @@
 // Render data/*.json into site/: listings, flat pages and the history archive (archive.mjs).
 // Usage: node build.mjs
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
 import { renderArchive } from './archive.mjs';
 
 
@@ -12,16 +12,21 @@ const tidy = (html) => String(html || '')
   .replace(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi, (tag, name) => (TAGS.has(name.toLowerCase()) ? (tag[1] === '/' ? `</${name.toLowerCase()}>` : `<${name.toLowerCase()}>`) : ''));
 const LIVE = /^(to let|for sale|available)$/i;
 const webUrl = (u) => (/^(https?:)?\/\//i.test(String(u || '')) ? String(u) : '');
+// Photos come from our own copies (images.mjs). null = the agent's file is gone, so leave it out.
+// A URL with no copy yet still points at the agent.
+const MEDIA = existsSync('data/media.json') ? JSON.parse(readFileSync('data/media.json', 'utf8')) : {};
+const ours = (u) => (MEDIA[u] === null ? '' : MEDIA[u] && existsSync(MEDIA[u]) ? `https://barbican.estate/${MEDIA[u]}` : webUrl(u));
 function clean(d) {
+  const gone = (d.missed || 0) >= 2;
   return {
     ...d,
     description_html: tidy(d.description_html),
-    source_url: webUrl(d.source_url),
-    photos: (d.photos || []).map(webUrl).filter(Boolean),
-    floorplans: (d.floorplans || []).map(webUrl).filter(Boolean),
+    source_url: gone ? '' : webUrl(d.source_url), // the agent's page has gone too
+    photos: (d.photos || []).map(ours).filter(Boolean),
+    floorplans: (d.floorplans || []).map(ours).filter(Boolean),
     features: (d.features || []).map(String),
     // Gone from the agency site on two complete fetches in a row (see reconcile.mjs).
-    status: (d.missed || 0) >= 2 && LIVE.test(d.status) ? 'No longer listed' : d.status,
+    status: gone && LIVE.test(d.status) ? 'No longer listed' : d.status,
   };
 }
 
@@ -76,6 +81,7 @@ writeFileSync('site/barbican/index.html', oldMapPage());
 // Share card: a crop of CPB's 1966 roof plan (assets/roof-plan-1966.jpg, CC BY-SA 4.0), made with
 // magick roof-plan-1966.jpg -crop 1000x526+250+100 +repage -resize 1200x630! og.png
 copyFileSync('assets/og.png', 'site/og.png');
+if (existsSync('media')) cpSync('media', 'site/media', { recursive: true });
 const archivePages = renderArchive({ flats, building, split, price, live, isBarbican });
 console.log(`built ${flats.length} flat(s) and ${archivePages} archive page(s) into site/`);
 

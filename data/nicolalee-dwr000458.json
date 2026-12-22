@@ -8,8 +8,8 @@
   "postcode": "EC2Y 8HD",
   "lat": 51.5205156,
   "lng": -0.0937221,
-  "price": "£1,650,000",
-  "price_value": "1650000",
+  "price": "£1,500,000",
+  "price_value": "1500000",
   "bedrooms": "3",
   "bathrooms": "2",
   "reception_rooms": "1",
@@ -55,5 +55,5 @@
   "contact_telephone": "020 3488 4330",
   "source_url": "https://www.nicolalee.co.uk/property/dwr000458/ec2y/london/frobisher-crescent/apartment/3-bedrooms",
   "tenure": "Leasehold",
-  "fetched_at": "2026-10-12T10:30:39.074Z"
+  "fetched_at": "2026-12-22T15:03:05.648Z"
 }

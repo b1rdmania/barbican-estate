@@ -8,6 +8,8 @@ const EDITORIAL_CSS = readFileSync('editorial.css', 'utf8');
 
 const CSS = readFileSync('archive.css', 'utf8');
 const R = JSON.parse(readFileSync('data/research.json', 'utf8'));
+// Flat types are keyed by listing id. Carry them over when an agent gives a flat a new id.
+for (const [was, now] of Object.entries(JSON.parse(readFileSync('data/replaced.json', 'utf8')))) R.listing_types[now] ??= R.listing_types[was];
 const ESTATE = JSON.parse(readFileSync('data/estate.geojson', 'utf8'));
 const HISTORY = JSON.parse(readFileSync('content/history.json', 'utf8'));
 const BLOCKS = JSON.parse(readFileSync('content/blocks.json', 'utf8'));
@@ -458,7 +460,7 @@ ${typeGuide ? `<a class="block-link" href="/inside/type-${typeGuide.type}/"><b>I
 ${c ? `<a class="block-link" href="../blocks/${slug(name)}/"><b>About ${esc(name)} &gt;</b><span>${esc(c.lede)}</span></a>` : ''}
 <div class="actions">
   <a class="btn" href="tel:${esc((d.contact_telephone || '').replace(/\s/g, ''))}">CALL ${up(d.agency_name)} ${esc(d.contact_telephone)}</a>
-  <a class="btn" href="${esc(d.source_url)}">ORIGINAL LISTING</a>
+  ${d.source_url ? `<a class="btn" href="${esc(d.source_url)}">ORIGINAL LISTING</a>` : ''}
   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}">MAP</a>
 </div>
 <div class="lb"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button></div>
